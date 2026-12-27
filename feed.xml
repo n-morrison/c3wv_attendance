@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Weekly Church Attendance</title>
+    <link>https://github.io</link>
+    <description>Weekly service attendance numbers.</description>
+    <lastBuildDate>Sun, 27 Dec 2026</lastBuildDate>
+
+    <item>
+      <title>Sunday, Dec 27, 2026 — Total: 744</title>
+      <link>https://github.io</link>
+      <guid isPermaLink="false">attendance-2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 13:00:00 -0500</pubDate>
+      <description>
+        9:00 AM Service: 397 | 11:00 AM Service: 232 | Online Totals: 115
+        <Service>
+	         <1>
+		          <Sanctuary_Right>163</Sanctuary_Right>
+	            <Sanctuary_Left>143</Sanctuary_Left>
+	            <Sanctuary_SoundBooth>5</Sanctuary_SoundBooth>
+	            <Coffee_Shop>0</Coffee_Shop>
+	            <Snack_Area_Cafe>12</Snack_Area_Cafe>
+          	  <Nursery>7</Nursery>
+          	  <Kids_Connect>
+                <2Y>6</2Y>
+          	    <3Y>6</3Y>
+                <P-4-5>6</P-4-5>
+                <K-1>14</K-1>
+                <2nd-3rd>11</2nd-3rd>
+                <P-4-5>10</P-4-5>
+              </Kids_Connect>
+           	  <Mid-Connect_ICON>7</Mid-Connect_ICON>
+            </1>
+        </description>
+     </item>
+  </channel>
+</rss>
+          </rss>
