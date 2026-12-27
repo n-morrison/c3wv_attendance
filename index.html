@@ -4,31 +4,324 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weekly Church Attendance</title>
-  <link rel="alternate" type="application/rss+xml" title="Weekly Attendance RSS" href="feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Weekly Church Attendance RSS" href="feed.xml">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-    .title { font-weight: bold; font-size: 1.1rem; margin-bottom: 0.4rem; }
-    .rss-btn { display: inline-block; margin-bottom: 1.5rem; padding: 0.5rem 0.9rem; background: #f26522; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1e3a5f;
+      --accent: #e86c2c;
+      --border: #dfe4ea;
+      --text: #222f3e;
+      --muted: #576574;
+      --subhead-bg: #eef2f7;
+      --total-bg: #f0f7ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 1rem;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .rss-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .week-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .week-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.2rem;
+    }
+
+    .week-header h2 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.15rem;
+    }
+
+    .week-summary {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    thead th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tr.group-row td {
+      background: var(--subhead-bg);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    td.indent {
+      padding-left: 1.75rem;
+      color: var(--muted);
+    }
+
+    tr.subtotal-row td {
+      background: var(--total-bg);
+      font-weight: 700;
+      color: var(--primary);
+      border-top: 2px solid #cbd7e6;
+    }
+
+    tr.grandtotal-row td {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-bottom: none;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 1rem;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
-  <h1>Weekly Attendance</h1>
-  <a class="rss-btn" href="feed.xml">Copy / Subscribe to RSS Feed</a>
-  <div id="feed">Loading latest numbers...</div>
+  <div class="container">
+    <header>
+      <h1 id="feed-title">Weekly Church Attendance</h1>
+      <a class="rss-btn" href="feed.xml">RSS Feed (XML)</a>
+    </header>
+
+    <div id="feed-container">Loading attendance report...</div>
+  </div>
 
   <script>
-    fetch('feed.xml')
-      .then(res => res.text())
+    // Helper to safely read an integer from an XML node
+    function getNum(parent, tagName) {
+      if (!parent) return 0;
+      const el = parent.getElementsByTagName(tagName)[0];
+      return el ? (parseInt(el.textContent.trim(), 10) || 0) : 0;
+    }
+
+    // Define table structure so labels are clean and easy to maintain
+    const SECTIONS = [
+      {
+        heading: "Main Campus & Ministries",
+        rows: [
+          { label: "Sanctuary Right", tag: "Sanctuary_Right" },
+          { label: "Sanctuary Left", tag: "Sanctuary_Left" },
+          { label: "Sanctuary Sound Booth", tag: "Sanctuary_SoundBooth" },
+          { label: "Coffee Shop", tag: "Coffee_Shop" },
+          { label: "Snack Area / Cafe", tag: "Snack_Area_Cafe" },
+          { label: "Nursery", tag: "Nursery" },
+          { label: "Mid-Connect ICON", tag: "Mid-Connect_ICON" },
+          { label: "Out-N-About", tag: "OUT-N-ABOUT" },
+          { label: "Safety Team", tag: "Safety-Team" }
+        ]
+      },
+      {
+        heading: "Kids Connect",
+        rows: [
+          { label: "2 Year Olds (KC2Y)", tag: "KC2Y", indent: true },
+          { label: "3 Year Olds (KC3Y)", tag: "KC3Y", indent: true },
+          { label: "Pre-K 4–5 (KCP-4-5)", tag: "KCP-4-5", indent: true },
+          { label: "Kindergarten–1st (KCK-1)", tag: "KCK-1", indent: true },
+          { label: "2nd–3rd Grade (KC2nd-3rd)", tag: "KC2nd-3rd", indent: true },
+          { label: "4th–5th Grade (KC4th-5th)", tag: "KC4th-5th", indent: true }
+        ]
+      },
+      {
+        heading: "Virtual / Online",
+        rows: [
+          { label: "Facebook Live (FB)", tag: "FB", indent: true },
+          { label: "YouTube Live (YT)", tag: "YT", indent: true }
+        ]
+      }
+    ];
+
+    fetch("feed.xml")
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load feed.xml");
+        return response.text();
+      })
       .then(xmlText => {
-        const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
-        const items = xml.querySelectorAll('item');
-        document.getElementById('feed').innerHTML = Array.from(items).map(item => `
-          <div class="card">
-            <div class="title">${item.querySelector('title').textContent}</div>
-            <div>${item.querySelector('description').textContent}</div>
-          </div>
-        `).join('');
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(xmlText, "text/xml");
+
+        const channelTitle = xml.querySelector("channel > title");
+        if (channelTitle) {
+          document.getElementById("feed-title").textContent = channelTitle.textContent;
+        }
+
+        const items = Array.from(xml.querySelectorAll("item"));
+        const container = document.getElementById("feed-container");
+
+        if (!items.length) {
+          container.innerHTML = "<p>No attendance records found.</p>";
+          return;
+        }
+
+        container.innerHTML = items.map(item => {
+          const title = item.querySelector("title")?.textContent || "Attendance Report";
+          const descEl = item.querySelector("description");
+
+          // Extract the summary line (first text node before custom tags)
+          const summaryText = descEl?.firstChild?.nodeValue?.trim() || "";
+
+          // Support both raw child XML tags and CDATA-wrapped XML
+          let rootNode = descEl;
+          if (descEl && !descEl.getElementsByTagName("Service_1st").length) {
+            const innerXml = parser.parseFromString(`<root>${descEl.textContent}</root>`, "text/xml");
+            rootNode = innerXml.documentElement;
+          }
+
+          const s1 = rootNode.getElementsByTagName("Service_1st")[0];
+          const s2 = rootNode.getElementsByTagName("Service_2nd")[0];
+
+          let rowsHtml = "";
+
+          SECTIONS.forEach(section => {
+            rowsHtml += `<tr class="group-row"><td colspan="4">${section.heading}</td></tr>`;
+            section.rows.forEach(r => {
+              const v1 = getNum(s1, r.tag);
+              const v2 = getNum(s2, r.tag);
+              const total = v1 + v2;
+              rowsHtml += `
+                <tr>
+                  <td class="${r.indent ? "indent" : ""}">${r.label}</td>
+                  <td>${v1}</td>
+                  <td>${v2}</td>
+                  <td><strong>${total}</strong></td>
+                </tr>
+              `;
+            });
+          });
+
+          const inHouse1 = getNum(s1, "In-House-SUB_TOTAL");
+          const inHouse2 = getNum(s2, "In-House-SUB_TOTAL");
+          const inHouseTotal = inHouse1 + inHouse2;
+
+          const online1 = getNum(s1, "FB") + getNum(s1, "YT");
+          const online2 = getNum(s2, "FB") + getNum(s2, "YT");
+          const onlineTotal = online1 + online2;
+
+          const grand1 = inHouse1 + online1;
+          const grand2 = inHouse2 + online2;
+          const grandTotal = grand1 + grand2;
+
+          return `
+            <article class="week-card">
+              <div class="week-header">
+                <h2>${title}</h2>
+                ${summaryText ? `<div class="week-summary">${summaryText}</div>` : ""}
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Area / Ministry</th>
+                      <th>9:00 AM</th>
+                      <th>11:00 AM</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rowsHtml}
+                    <tr class="subtotal-row">
+                      <td>In-House Sub-Total</td>
+                      <td>${inHouse1}</td>
+                      <td>${inHouse2}</td>
+                      <td>${inHouseTotal}</td>
+                    </tr>
+                    <tr class="subtotal-row">
+                      <td>Online Sub-Total</td>
+                      <td>${online1}</td>
+                      <td>${online2}</td>
+                      <td>${onlineTotal}</td>
+                    </tr>
+                    <tr class="grandtotal-row">
+                      <td>Grand Total</td>
+                      <td>${grand1}</td>
+                      <td>${grand2}</td>
+                      <td>${grandTotal}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          `;
+        }).join("");
+      })
+      .catch(err => {
+        document.getElementById("feed-container").innerHTML =
+          `<div class="error">Error loading attendance feed: ${err.message}</div>`;
       });
   </script>
 </body>
