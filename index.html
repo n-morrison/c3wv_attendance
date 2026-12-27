@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Church Attendance</title>
+  <link rel="alternate" type="application/rss+xml" title="Weekly Attendance RSS" href="feed.xml">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .title { font-weight: bold; font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .rss-btn { display: inline-block; margin-bottom: 1.5rem; padding: 0.5rem 0.9rem; background: #f26522; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Weekly Attendance</h1>
+  <a class="rss-btn" href="feed.xml">Copy / Subscribe to RSS Feed</a>
+  <div id="feed">Loading latest numbers...</div>
+
+  <script>
+    fetch('feed.xml')
+      .then(res => res.text())
+      .then(xmlText => {
+        const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const items = xml.querySelectorAll('item');
+        document.getElementById('feed').innerHTML = Array.from(items).map(item => `
+          <div class="card">
+            <div class="title">${item.querySelector('title').textContent}</div>
+            <div>${item.querySelector('description').textContent}</div>
+          </div>
+        `).join('');
+      });
+  </script>
+</body>
+</html>
