@@ -4,66 +4,7 @@
         <title>Weekly Church Attendance</title>
         <link>https://github.io</link>
         <description>Weekly service attendance numbers.</description>
-        <lastBuildDate>Sat, 02 Jan 2027</lastBuildDate>
-        <item>
-            <title>Saturday, Jan 02, 2027 — Total:  744</title>
-            <link> https://github.com/n-morrison/c3wv_attendance/</link>
-            <guid isPermaLink='false'>attendance-2027-01-02</guid>
-            <pubDate>Sat, 02 Jan 2027 09:47:46 -0500</pubDate>
-            <Grand_Total>744</Grand_Total>
-            <description>9:00 AM Service: 397 | 11:00 AM Service: 232 | Online Totals: 115 | Grand Total: 744
-                <Service_1st>
-                    <Sanctuary_Right>163</Sanctuary_Right>
-                    <Sanctuary_Left>143</Sanctuary_Left>
-                    <Sanctuary_SoundBooth>5</Sanctuary_SoundBooth>
-                    <Sanctuary_TOTAL>311</Sanctuary_TOTAL>
-                    <Coffee_Shop>0</Coffee_Shop>
-                    <Snack_Area_Cafe>12</Snack_Area_Cafe>
-                    <Nursery>7</Nursery>
-                    <Kids_Connect>
-                        <KC2Y>6</KC2Y>
-                        <KC3Y>5</KC3Y>
-                        <KCP-4-5>8</KCP-4-5>
-                        <KCK-1>14</KCK-1>
-                        <KC2nd-3rd>11</KC2nd-3rd>
-                        <KC4th-5th>10</KC4th-5th>
-                    </Kids_Connect>
-                    <Mid-Connect_ICON>7</Mid-Connect_ICON>
-                    <OUT-N-ABOUT>0</OUT-N-ABOUT>
-                    <Safety-Team>6</Safety-Team>
-                    <Virtual>
-                        <FB>38</FB>
-                        <YT>77</YT>
-                    </Virtual>
-                    <In-House-SUB_TOTAL>397</In-House-SUB_TOTAL>
-                </Service_1st>
-                <Service_2nd>
-                    <Sanctuary_Right>72</Sanctuary_Right>
-                    <Sanctuary_Left>86</Sanctuary_Left>
-                    <Sanctuary_SoundBooth>5</Sanctuary_SoundBooth>
-                    <Sanctuary_TOTAL>163</Sanctuary_TOTAL>
-                    <Coffee_Shop>0</Coffee_Shop>
-                    <Snack_Area_Cafe>13</Snack_Area_Cafe>
-                    <Nursery>4</Nursery>
-                    <Kids_Connect>
-                        <KC2Y>0</KC2Y>
-                        <KC3Y>6</KC3Y>
-                        <KCP-4-5>9</KCP-4-5>
-                        <KCK-1>6</KCK-1>
-                        <KC2nd-3rd>7</KC2nd-3rd>
-                        <KC4th-5th>11</KC4th-5th>
-                    </Kids_Connect>
-                    <Mid-Connect_ICON>13</Mid-Connect_ICON>
-                    <OUT-N-ABOUT>0</OUT-N-ABOUT>
-                    <Safety-Team>0</Safety-Team>
-                    <Virtual>
-                        <FB>0</FB>
-                        <YT>0</YT>
-                    </Virtual>
-                    <In-House-SUB_TOTAL>232</In-House-SUB_TOTAL>
-                </Service_2nd>
-            </description>
-        </item>
+        <lastBuildDate>Sun, 27 Dec 2026</lastBuildDate>
         <item>
             <title>Sunday, Dec 27, 2026 — Total: 744</title>
             <link>https://github.com/n-morrison/c3wv_attendance</link>
